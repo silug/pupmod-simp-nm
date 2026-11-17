@@ -1,3 +1,9 @@
+* Mon Dec 07 2026 Steven Pritchard <steve@sicura.us> - 0.5.0
+- Add `nm::connection` parameters `activate` and `connection_id`, to apply a
+  changed profile to an active connection (off by default)
+- Add `nm::connection` parameter `replaces_ifcfg`, to remove the `ifcfg` file
+  for the same device (off by default)
+
 * Tue Nov 17 2026 Steven Pritchard <steve@sicura.us> - 0.4.0
 - Publish as `simp-nm`, a fork of `lsst-nm` 0.3.0. The `nm` class and the
   `nm::connection` defined type keep their names and parameters.
