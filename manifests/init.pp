@@ -118,11 +118,13 @@ class nm (
     }
   }
 
+  # nmcli talks to the running daemon, so the service must come first
   exec { 'nmcli conn reload':
     command     => '/bin/nmcli conn reload',
     refreshonly => true,
     timeout     => 30,
     tries       => 3,
     try_sleep   => 10,
+    require     => Service['NetworkManager'],
   }
 }
