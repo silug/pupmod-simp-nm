@@ -28,7 +28,7 @@ describe 'nm' do
             timeout: 30,
             tries: 3,
             try_sleep: 10,
-          )
+          ).that_requires('Service[NetworkManager]')
         end
 
         it 'declares no purging file resource' do
@@ -116,6 +116,27 @@ describe 'nm' do
 
         it { is_expected.to contain_nm__connection('foo').with_content('bar') }
         it { is_expected.to contain_nm__connection('baz').with_content('quix') }
+      end
+
+      context 'with everything that notifies the service or the reload' do
+        let(:params) do
+          {
+            conf: { 'main' => {} },
+            purge_connections: true,
+            purge_ifcfg: true,
+            purge_conf_d: true,
+            connections: {
+              foo: {
+                content: 'bar',
+                activate: true,
+                replaces_ifcfg: 'eth0',
+              },
+            },
+          }
+        end
+
+        it { is_expected.to compile.with_all_deps }
+        it { is_expected.to contain_exec('nmcli conn up foo').that_requires('Exec[nmcli conn reload]') }
       end
     end
   end
